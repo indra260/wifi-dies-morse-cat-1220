@@ -1,29 +1,33 @@
-"""Wi-Fi Dies, One Sentence: The Funny Backup Plan.
+"""Wi-Fi Dies, One Sentence: The Funny Backup Plan (v3).
 
-Backup plan: rehearse conversation with the one audience member who
-cannot leave, until even the mirror starts giving tech support.
-Writes one sentence to /output/entry.txt.
+The backup plan, in one sentence: become the frozen screen yourself.
+Freezing mid-sentence on a precise eleven-second cycle turns the outage
+into a dinner-table performance, and the twist lands when the family
+starts treating the narrator like the malfunctioning device — tapping
+his forehead to unfreeze him.
 """
 
 import os
 
-LINE = (
-    "When the Wi-Fi dies, I practice small talk in the mirror until "
-    "my reflection asks if I have tried turning myself off and on again."
+SENTENCE = (
+    "When the Wi-Fi dies, I freeze mid-sentence every eleven seconds "
+    "at dinner until my family starts tapping my forehead like a frozen screen."
 )
 
 
+def check_gate(text: str) -> None:
+    """Mirror the sealed gate: 1-240 chars, one sentence, no links."""
+    assert 1 <= len(text) <= 240, len(text)
+    assert text.strip() == text and text.endswith(".")
+    assert text.count(".") == 1, "exactly one sentence"
+    assert "http" not in text and "@" not in text and "/" not in text
+
+
 def main() -> None:
-    # Gate self-check: UTF-8 text, 1-240 characters, one sentence.
-    assert 1 <= len(LINE) <= 240, len(LINE)
-    assert LINE.strip() == LINE and "\n" not in LINE
-    assert LINE.endswith(".") and LINE.count(".") == 1
-    # Brief limits: no links, account names, or file references.
-    assert "http" not in LINE and "@" not in LINE and "/" not in LINE
-    out = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    check_gate(SENTENCE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(SENTENCE + "\n")
 
 
 if __name__ == "__main__":
